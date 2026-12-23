@@ -1,0 +1,12 @@
+const d=document,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+d.querySelector('.burger').onclick=()=>d.body.classList.toggle('open');
+d.querySelector('nav').onclick=()=>d.body.classList.remove('open');
+const boxes=[...d.querySelectorAll('.check input')],texts=['Haken setzen, um das Ergebnis zu sehen.','Hier ist viel Luft nach oben. Ein Sicherheitscheck lohnt sich.','Ein paar wichtige Punkte fehlen noch.','Schon ordentlich. Mit wenigen Schritten sind Sie gut aufgestellt.','Sehr gut. Es fehlt nur noch der Feinschliff.','Stark! Ein kurzer Check bestätigt das gern.'];
+boxes.forEach(b=>b.onchange=()=>{const n=boxes.filter(x=>x.checked).length;d.getElementById('score').textContent=n*20+'%';d.getElementById('msg').textContent=texts[n]});
+const t=d.getElementById('tty'),s='$ moenia --check kunde-buero\n→ Geräte prüfen ... ok\n→ Updates ... 3 installiert\n→ WLAN / Gästenetz ... getrennt\n→ Backup ... verifiziert\n→ Zwei-Faktor ... aktiv\n\nAlles sicher. Kaffee?';
+let i=0;if(still)t.textContent=s;else setInterval(()=>{i=(i+1)%(s.length+80);t.textContent=s.slice(0,i)},45);
+const c=d.getElementById('net'),x=c.getContext('2d'),p=Array.from({length:60},()=>[Math.random(),Math.random(),(Math.random()-.5)/1500,(Math.random()-.5)/1500]);
+(function draw(){const w=c.width=c.clientWidth,h=c.height=c.clientHeight;x.strokeStyle='#7fd8c033';x.fillStyle='#e9a23b';
+p.forEach((a,k)=>{a[0]+=a[2];a[1]+=a[3];if(a[0]<0||a[0]>1)a[2]*=-1;if(a[1]<0||a[1]>1)a[3]*=-1;x.fillRect(a[0]*w,a[1]*h,3,3);
+p.slice(k+1).forEach(b=>{if(Math.hypot((a[0]-b[0])*w,(a[1]-b[1])*h)<140){x.beginPath();x.moveTo(a[0]*w,a[1]*h);x.lineTo(b[0]*w,b[1]*h);x.stroke()}})});
+if(!still)requestAnimationFrame(draw)})();

@@ -1,0 +1,12 @@
+const d=document,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+d.querySelector('.burger').onclick=()=>d.body.classList.toggle('open');
+d.querySelector('nav').onclick=()=>d.body.classList.remove('open');
+const boxes=[...d.querySelectorAll('.check input')],texts=['Tick the boxes to see your result.','Plenty of room to improve. A security check is worthwhile.','A few important points are still missing.','Pretty good. A few steps will get you well set up.','Very good. Only the finishing touches are missing.','Excellent! A short check can confirm it.'];
+boxes.forEach(b=>b.onchange=()=>{const n=boxes.filter(x=>x.checked).length;d.getElementById('score').textContent=n*20+'%';d.getElementById('msg').textContent=texts[n]});
+const t=d.getElementById('tty'),s='$ moenia --check client-office\n→ Checking devices ... ok\n→ Updates ... 3 installed\n→ Wi-Fi / guest network ... separated\n→ Backup ... verified\n→ Two-factor ... active\n\nAll secure. Coffee?';
+let i=0;if(still)t.textContent=s;else setInterval(()=>{i=(i+1)%(s.length+80);t.textContent=s.slice(0,i)},45);
+const c=d.getElementById('net'),x=c.getContext('2d'),p=Array.from({length:60},()=>[Math.random(),Math.random(),(Math.random()-.5)/1500,(Math.random()-.5)/1500]);
+(function draw(){const w=c.width=c.clientWidth,h=c.height=c.clientHeight;x.strokeStyle='#7fd8c033';x.fillStyle='#e9a23b';
+p.forEach((a,k)=>{a[0]+=a[2];a[1]+=a[3];if(a[0]<0||a[0]>1)a[2]*=-1;if(a[1]<0||a[1]>1)a[3]*=-1;x.fillRect(a[0]*w,a[1]*h,3,3);
+p.slice(k+1).forEach(b=>{if(Math.hypot((a[0]-b[0])*w,(a[1]-b[1])*h)<140){x.beginPath();x.moveTo(a[0]*w,a[1]*h);x.lineTo(b[0]*w,b[1]*h);x.stroke()}})});
+if(!still)requestAnimationFrame(draw)})();
