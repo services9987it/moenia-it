@@ -63,3 +63,12 @@ nav a.brand,nav a.brand:hover{display:flex;align-items:center;gap:10px;border:0}
 .scene::before,.scene::after{content:"";position:absolute;inset:5px;border:2px solid #cfe08a66;border-radius:50%;transform:rotateX(74deg) rotateZ(-12deg)}
 .scene::after{inset:-18px;border-style:dashed;transform:rotateX(70deg) rotateZ(20deg)}
 .cube b{border:1px solid #e8f5b0;border-radius:14px;background:linear-gradient(135deg,#ffffff40,#2b735999 45%,#0f2a21e6);box-shadow:inset 0 0 28px #cfe08a66,0 0 18px #cfe08a55;text-shadow:0 0 10px #cfe08a;letter-spacing:.04em}
+
+.hero{position:relative;min-height:70vh;display:flex;align-items:center;background:#0b241c;isolation:isolate;perspective:700px}
+.hero::before{content:"";position:absolute;inset:-30px;z-index:-2;background:var(--bg-img) center/cover;animation:zoom 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;left:-50%;right:-50%;bottom:-40px;height:45%;z-index:-1;background:repeating-linear-gradient(90deg,#cfe08a44 0 1px,transparent 1px 60px),repeating-linear-gradient(#cfe08a44 0 1px,transparent 1px 60px);transform:rotateX(65deg);transform-origin:bottom;animation:floor 4s linear infinite}
+.hero .w{width:100%}
+@keyframes zoom{to{transform:scale(1.08) translate(-14px,8px)}}
+@keyframes floor{to{background-position:0 60px,0 60px}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
+.p-index{--bg-img:url(bg-index.svg)}.p-leistungen{--bg-img:url(bg-leistungen.svg)}.p-sicherheit{--bg-img:url(bg-sicherheit.svg)}.p-webdesign{--bg-img:url(bg-webdesign.svg)}.p-preise{--bg-img:url(bg-preise.svg)}.p-ueber{--bg-img:url(bg-ueber.svg)}.p-kontakt{--bg-img:url(bg-kontakt.svg)}
